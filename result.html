@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skin Cancer Detection - Result</title>
+    <style>
+        /* ====== Global Styles ====== */
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        /* Fade-in effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== Card Container ====== */
+        .card {
+            background: #fff;
+            width: 450px;
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .card h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #0d47a1;
+        }
+
+        .info p {
+            font-size: 16px;
+            margin: 8px 0;
+            color: #444;
+        }
+
+        /* ====== Prediction Highlight ====== */
+        .prediction {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #0d47a1;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .prediction:hover {
+            transform: scale(1.05);
+        }
+
+        .high-risk   { color: #d32f2f; font-weight: bold; }
+        .medium-risk { color: #f57c00; font-weight: bold; }
+        .low-risk    { color: #388e3c; font-weight: bold; }
+
+        /* ====== Back Button ====== */
+        a.back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 25px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #42a5f5, #1e88e5);
+            color: #fff;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        a.back-btn:hover {
+            background: linear-gradient(90deg, #1e88e5, #1565c0);
+            box-shadow: 0 6px 15px rgba(30,136,229,0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🩺 Skin Cancer Detection Result</h2>
+
+        <div class="info">
+            <p><b>Patient Name:</b> {{ name }}</p>
+            <p><b>Age:</b> {{ age }}</p>
+            <p><b>Gender:</b> {{ gender }}</p>
+        </div>
+
+        <div class="prediction">
+            <p><b>Disease Type:</b> {{ result }}</p>
+            <p><b>Confidence:</b> {{ confidence|round(2) }} %</p>
+            {% if result in ["mel", "bcc", "akiec"] %}
+                <p class="high-risk">⚠️ Cancer Detected</p>
+            {% else %}
+                <p class="low-risk">✅ No Cancer Detected</p>
+            {% endif %}
+        </div>
+
+        <div class="risk">
+            <h3>Risk Analysis</h3>
+            <p><b>Risk Score:</b> {{ risk_score }} / 5</p>
+            {% if risk_score >= 3 %}
+                <p class="high-risk">⚠️ High Risk – consult a dermatologist</p>
+            {% elif risk_score == 2 %}
+                <p class="medium-risk">⚠️ Medium Risk – keep monitoring</p>
+            {% else %}
+                <p class="low-risk">✅ Low Risk</p>
+            {% endif %}
+        </div>
+
+        <a href="/" class="back-btn">🔙 Go Back</a>
+    </div>
+</body>
+</html>

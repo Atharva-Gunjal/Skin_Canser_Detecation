@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Cancer Detection</title>
+
+<style>
+/* Global */
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family:'Poppins',Arial,sans-serif;
+    /* Animated gradient background */
+    background: linear-gradient(-45deg,#e0f7fa,#c8e6c9,#bbdefb,#f1f8e9);
+    background-size:400% 400%;
+    animation: gradientMove 15s ease infinite;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:40px 20px;
+    color:#fff;
+    background:linear-gradient(90deg,#42a5f5,#1e88e5);
+    font-size:32px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.25);
+    position:relative;
+}
+header::after{
+    content:"";
+    display:block;
+    margin:12px auto 0;
+    width:120px;
+    height:4px;
+    background:#fff;
+    border-radius:2px;
+    animation:underline 3s infinite alternate;
+}
+@keyframes underline{
+    from{width:120px;}
+    to{width:200px;}
+}
+
+/* Form container */
+form{
+    background:#fff;
+    max-width:650px;
+    margin:40px auto;
+    padding:35px 45px;
+    border-radius:20px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.15);
+    animation:fadeIn 1.2s ease;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Headings */
+h2,h3{
+    color:#1e88e5;
+    text-align:center;
+    margin-bottom:20px;
+}
+section-sep{
+    display:block;
+    height:1px;
+    margin:25px 0;
+    background:linear-gradient(90deg,transparent,#42a5f5,transparent);
+}
+
+/* Inputs */
+label{
+    display:block;
+    font-weight:600;
+    margin:15px 0 6px;
+    color:#333;
+}
+input[type="text"],input[type="number"],select,input[type="file"]{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+    transition:all .3s;
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+input[type="file"]:focus{
+    border-color:#42a5f5;
+    box-shadow:0 0 8px #42a5f5;
+    outline:none;
+}
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover{
+    transform:scale(1.02);
+}
+
+/* Submit Button */
+input[type="submit"]{
+    background:linear-gradient(90deg,#42a5f5,#1e88e5);
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:600;
+    margin-top:25px;
+    width:100%;
+    transition:transform .2s;
+    animation:pulse 2s infinite;
+}
+input[type="submit"]:hover{
+    transform:scale(1.05);
+}
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(66,165,245,0.5);}
+    70%{box-shadow:0 0 0 15px rgba(66,165,245,0);}
+    100%{box-shadow:0 0 0 0 rgba(66,165,245,0);}
+}
+
+/* Responsive */
+@media(max-width:640px){
+    form{margin:20px;padding:25px;}
+}
+</style>
+</head>
+<body>
+
+<header>🩺 Skin Cancer Detection System</header>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+    <h2>👤 Patient Details</h2>
+    <label>Full Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Age:</label>
+    <input type="number" name="age" required>
+
+    <label>Gender:</label>
+    <select name="gender" required>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <span class="section-sep"></span>
+
+    <h3>🧪 Risk Analysis Questions</h3>
+    <label>1️⃣ Family history of skin cancer?</label>
+    <select name="q1"><option>Yes</option><option>No</option></select>
+
+    <label>2️⃣ Long sun exposure daily?</label>
+    <select name="q2"><option>Yes</option><option>No</option></select>
+
+    <label>3️⃣ Used tanning beds/artificial UV?</label>
+    <select name="q3"><option>Yes</option><option>No</option></select>
+
+    <label>4️⃣ Mole/spot changing suddenly?</label>
+    <select name="q4"><option>Yes</option><option>No</option></select>
+
+    <label>5️⃣ Frequent sunburns even with sunscreen?</label>
+    <select name="q5"><option>Yes</option><option>No</option></select>
+
+    <span class="section-sep"></span>
+
+    <h3>📷 Upload Skin Image</h3>
+    <input type="file" name="image" accept="image/*" required>
+
+    <input type="submit" value="🔍 Predict Now">
+</form>
+
+</body>
+</html>
